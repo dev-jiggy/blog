@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block content%}
+
+<h1>Edit</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Edit</button>
+    <a href="{% url 'details' post.pk %}">Cancel</a>
+</form>
+{% endblock %}

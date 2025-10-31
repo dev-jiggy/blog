@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block content%}
+
+<h3>delete</h3>
+<p>Are you sure you want to delete<strong>{{ post.title }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">delete</button>
+    <a href="{% url 'details' post.pk %}">Cancel</a>
+</form>
+{% endblock %}
